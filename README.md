@@ -1,6 +1,6 @@
 # SatGeo-NeRF
 
-Source code for the [SatGeo-NeRF: Geometrically Regularized NeRF for Satellite Imagery](https://wagnva.github.io/satgeo-nerf) website.
+Source code for the [SatGeo-NeRF: Geometrically Regularized NeRF for Satellite Imagery](https://wagnva.github.io/SatGeo-NeRF/) website.
 
 This website is made using the [Nerfies](https://github.com/nerfies/nerfies.github.io) template.
 
