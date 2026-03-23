@@ -1,0 +1,10 @@
+GS007: /mnt/15TB-NVME/val60188/RS-NeRF/outputs/eval/_eonerf/_2024-12-08_00-09-18_4scenes_b1024/*/eval/best
+
+JAX_004_012_RGB_DSM_epoch_-1
+/mnt/15TB-NVME/val60188/RS-NeRF/outputs/eval/_eonerf/_2024-12-08_00-09-18_4scenes_b1024_wrong_eval_w_iba/2024-12-08_00-09-27_eonerf_v1_JAX_004_s_utm_no_ds_exp2a/eval/train/JAX_004_012_RGB_DSM_epoch_-1.png (GS007)
+
+JAX_068_018_RGB_DSM_epoch_-1
+/mnt/15TB-NVME/val60188/RS-NeRF/outputs/eval/_eonerf/_2024-12-08_00-09-18_4scenes_b1024_wrong_eval_w_iba/2024-12-08_00-09-28_eonerf_v1_JAX_068_s_utm_no_ds_exp2b/eval/train/JAX_068_018_RGB_DSM_epoch_-1.png (GS007)
+
+
+

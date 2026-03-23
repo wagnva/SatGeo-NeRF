@@ -1,0 +1,1 @@
+/mnt/15TB-NVME/val60188/RS-NeRF/outputs/eval/_gss_nerf/_2025-06-25_09-11-42_angle_threshold_4scenes/*a90/eval/best (GS007)

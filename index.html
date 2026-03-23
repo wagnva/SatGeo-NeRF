@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="SatGeo-NeRF: Geometrically Regularized NeRF for Satellite Imagery">
+  <meta name="keywords" content="Semantic, Satellite Data, NeRF">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SatGeo-NeRF: Geometrically Regularized NeRF for Satellite Imagery</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script> -->
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <!-- Favicon Stuff -->
+  <link rel="icon" type="image/png" href="./static/images/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="./static/images/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="./static/images/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./static/images/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="./static/images/favicon/site.webmanifest" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/styles.css" />
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- https://github.com/sneas/img-comparison-slider -->
+  <script defer src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <!-- <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://keunhong.com">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://hypernerf.github.io">
+            HyperNeRF
+          </a>
+          <a class="navbar-item" href="https://nerfies.github.io">
+            Nerfies
+          </a>
+          <a class="navbar-item" href="https://latentfusion.github.io">
+            LatentFusion
+          </a>
+          <a class="navbar-item" href="https://photoshape.github.io">
+            PhotoShape
+          </a>
+        </div>
+      </div>
+    </div> 
+
+  </div> -->
+</nav> 
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">SatGeo-NeRF: Geometrically Regularized NeRF for Satellite Imagery</h1>
+
+          <div class="is-size-5">
+            <span>XXV ISPRS CONGRESS 2026</span>
+          </div>
+
+          <div class="is-size-5 publication-authors mt-5">
+            <span class="author-block">
+              Valentin Wagner <sup>1</sup>,</span>
+            <span class="author-block">
+              Sebastian Bullinger <sup>1</sup>,</span>
+            <span class="author-block">
+              Michael Arens <sup>1</sup>, </span>
+            <span class="author-block">
+              and Rainer Stiefelhagen <sup>2</sup>,</span>
+          </div>
+
+          <div class="is-size-5 publication-authors is-italic">
+            <div class="author-block"><sup>1</sup> Fraunhofer Institute of Optronics, System Technologies and Image Exploitation</div>
+            <div class="author-block"><sup>2</sup> Karlsruhe Institute of Technology</div>
+          </div>
+
+
+
+          <div class="column has-text-centered mt-3">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="./20260323_SatGeoNeRF.pdf" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <span class="button is-normal is-rounded is-dark is-disabled-link"
+                      aria-disabled="true">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </span>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We present SatGeo-NeRF, a geometrically regularized NeRF for satellite imagery that mitigates overfitting-induced geometric artifacts observed in current state-of-the-art models using three model-agnostic regularizers. Gravity-Aligned Planarity Regularization
+aligns depth-inferred, approximated surface normals with the gravity axis to promote local planarity, coupling adjacent rays via
+a corresponding surface approximation to facilitate cross-ray gradient flow. Granularity Regularization enforces a coarse-to-fine
+geometry-learning scheme, and Depth-Supervised Regularization stabilizes early training for improved geometric accuracy. On
+the DFC2019 satellite reconstruction benchmark, SatGeo-NeRF improves the Mean Altitude Error by 14.0% and 11.4% relative to
+state-of-the-art baselines such as EO-NeRF and EO-GS.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<!-- <section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <div class="columns">
+
+        <div class="column">
+          <div class="content">
+            <video id="jax214_rgb" autoplay muted loop playsinline height="100%">
+              <source src="./static/videos/jax_214_rgb.webm"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+  
+        <div class="column">
+          <div class="content">
+            <video id="jax214_semantic" autoplay muted loop playsinline height="100%">
+              <source src="./static/videos/jax_214_semantic.webm"
+                      type="video/mp4">
+            </video>
+        </div>
+
+      </div>
+    </div>
+
+    
+    <p>Color and Semantic Images are rendered in the same inference call using a shared three-dimensional structure.</p>
+
+  </div>
+</section> -->
+
+
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Schematic -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Overview</h2>
+        <div class="publication-video">
+          <img src="static/images/Schematic - 2.png" alt="">
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            We augment a satellite-domain–adapted backbone (EO-NeRF, Marı́ et al. (2023)) with three model-agnostic regularizers: (1)
+            Gravity-Aligned Planarity Regularization: estimate explicit normals by sampling two adjacent rays per training ray and evaluating
+            depth only; align normals with the axis of gravity to mitigate overfitting and enable cross-ray smoothing. (2) Geometrical Granularity
+            Regularization: coarse-to-fine masking of the input frequency encoding. (3) Depth-Supervised Regularization: depth constraints from
+            a sparse 3D point cloud obtained from a Bundle Adjustment preprocessing step.
+          </p>
+        </div>
+      </div>
+    </div> 
+
+     <!-- Planarity Reg -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <div class="publication-video">
+          <img src="static/images/Local_Planarity_Regularization.png" alt="">
+        </div>
+        <div class="content has-text-justified mt-4">
+          <p>
+            Gravity-Aligned Planarity Regularization: A local
+            plane is estimated from three surface points on adjacent rays; its
+            normal is constrained to align with the axis of gravity
+            (approximated as UTM-up).
+          </p>
+        </div>
+      </div>
+    </div> 
+
+
+     <!-- Results -->
+    <div class="columns is-centered">
+      <div class="column is-four-fifths has-text-centered">
+        <h2 class="title is-3">Results</h2>
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered is-mobile is-multiline">
+      <!-- Before/After for JAX004 -->
+      <div class="column is-half-mobile is-one-quarter-desktop">
+        <img-comparison-slider class="slider-with-animated-handle">
+          <figure slot="first" class="before">
+            <img width="100%" src="./static/images/eonerf/JAX_004_012_RGB_DSM_epoch_-1.png">
+            <figcaption>EO-NeRF</figcaption>
+          </figure>
+
+          <figure slot="second" class="after">
+            <img width="100%" src="./static/images/ours/JAX_004_012_RGB_DSM_epoch_56.png">
+            <figcaption>Ours</figcaption>
+          </figure>
+
+          <svg slot="handle" class="custom-animated-handle" xmlns="http://www.w3.org/2000/svg" width="100" viewBox="-8 -3 16 6">
+            <path stroke="#fff" d="M -5 -2 L -7 0 L -5 2 M -5 -2 L -5 2 M 5 -2 L 7 0 L 5 2 M 5 -2 L 5 2" stroke-width="1" fill="#fff" vector-effect="non-scaling-stroke"></path>
+          </svg>
+        </img-comparison-slider>
+        <p class="subtitle is-6 mt-2">JAX 004</p>
+      </div>
+
+      <!-- Before/After for JAX068 -->
+      <div class="column is-half-mobile is-one-quarter-desktop">
+        <img-comparison-slider class="slider-with-animated-handle">
+          <figure slot="first" class="before">
+            <img width="100%" src="./static/images/eonerf/JAX_068_018_RGB_DSM_epoch_-1.png">
+            <figcaption>EO-NeRF</figcaption>
+          </figure>
+
+          <figure slot="second" class="after">
+            <img width="100%" src="./static/images/ours/JAX_068_018_RGB_DSM_epoch_29.png">
+            <figcaption>Ours</figcaption>
+          </figure>
+
+          <svg slot="handle" class="custom-animated-handle" xmlns="http://www.w3.org/2000/svg" width="100" viewBox="-8 -3 16 6">
+            <path stroke="#fff" d="M -5 -2 L -7 0 L -5 2 M -5 -2 L -5 2 M 5 -2 L 7 0 L 5 2 M 5 -2 L 5 2" stroke-width="1" fill="#fff" vector-effect="non-scaling-stroke"></path>
+          </svg>
+        </img-comparison-slider>
+        <p class="subtitle is-6 mt-2">JAX 068</p>
+      </div>
+
+      <!-- Before/After for JAX214 -->
+      <div class="column is-half-mobile is-one-quarter-desktop">
+        <img-comparison-slider class="slider-with-animated-handle">
+          <figure slot="first" class="before">
+            <img width="100%" src="./static/images/eonerf/JAX_214_011_RGB_DSM_epoch_-1.png">
+            <figcaption>EO-NeRF</figcaption>
+          </figure>
+
+          <figure slot="second" class="after">
+            <img width="100%" src="./static/images/ours/JAX_214_011_RGB_DSM_epoch_24.png">
+            <figcaption>Ours</figcaption>
+          </figure>
+
+          <svg slot="handle" class="custom-animated-handle" xmlns="http://www.w3.org/2000/svg" width="100" viewBox="-8 -3 16 6">
+            <path stroke="#fff" d="M -5 -2 L -7 0 L -5 2 M -5 -2 L -5 2 M 5 -2 L 7 0 L 5 2 M 5 -2 L 5 2" stroke-width="1" fill="#fff" vector-effect="non-scaling-stroke"></path>
+          </svg>
+        </img-comparison-slider>
+        <p class="subtitle is-6 mt-2">JAX 214</p>
+      </div>
+
+      <!-- Before/After for JAX260 -->
+      <div class="column is-half-mobile is-one-quarter-desktop">
+        <img-comparison-slider class="slider-with-animated-handle">
+          <figure slot="first" class="before">
+            <img width="100%" src="./static/images/eonerf/JAX_260_018_RGB_DSM_epoch_-1.png">
+            <figcaption>EO-NeRF</figcaption>
+          </figure>
+
+          <figure slot="second" class="after">
+            <img width="100%" src="./static/images/ours/JAX_260_018_RGB_DSM_epoch_33.png">
+            <figcaption>Ours</figcaption>
+          </figure>
+
+          <svg slot="handle" class="custom-animated-handle" xmlns="http://www.w3.org/2000/svg" width="100" viewBox="-8 -3 16 6">
+            <path stroke="#fff" d="M -5 -2 L -7 0 L -5 2 M -5 -2 L -5 2 M 5 -2 L 7 0 L 5 2 M 5 -2 L 5 2" stroke-width="1" fill="#fff" vector-effect="non-scaling-stroke"></path>
+          </svg>
+        </img-comparison-slider>
+        <p class="subtitle is-6 mt-2">JAX 260</p>
+      </div>
+
+    </div> 
+
+
+    <div class="columns is-centered mt-5">
+      <div class="column is-four-fifths">
+          <h2 class="title has-text-centered">BibTeX</h2>
+          <pre><code>
+            TODO
+          </code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 
+<section class="section">
+  <div class="container is-max-desktop has-text-justified">
+
+
+    <p class="mt-5">
+      <b>Results:</b> We are able to render novel, unseen views in both modalities using a single inference call.
+    </p>
+
+    <div class="columns is-centered is-mobile is-multiline mt-1">
+      <div class="column is-half-mobile has-text-centered">
+          <img src="./static/images/results/gt_rgb/JAX_004_015_RGB.jpg" alt="">
+          <p class="is-hidden-tablet">(a) RGB Ground Truth.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/gt/JAX_004_015_CLS.jpg" alt="">
+        <p class="is-hidden-tablet">(b) Our Annotations.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/semantic/JAX_004_015_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(c) Predicted Semantic.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/shadows/JAX_004_015_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(d) Predicted Lighting.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/semantic_shaded/JAX_004_015_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(e) Structural Semantic Visualization.</p>
+      </div>
+    </div>
+
+    <div class="columns is-centered is-mobile is-multiline mt-1">
+      <div class="column is-half-mobile has-text-centered">
+          <img src="./static/images/results/gt_rgb/JAX_068_003_RGB.jpg" alt="">
+          <p class="is-hidden-tablet">(a) RGB Ground Truth.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/gt/JAX_068_003_CLS.jpg" alt="">
+        <p class="is-hidden-tablet">(b) Our Annotations.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/semantic/JAX_068_003_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(c) Predicted Semantic.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/shadows/JAX_068_003_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(d) Predicted Lighting.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/semantic_shaded/JAX_068_003_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(e) Structural Semantic Visualization.</p>
+      </div>
+    </div>
+
+    <div class="columns is-centered is-mobile is-multiline mt-1">
+      <div class="column is-half-mobile has-text-centered">
+          <img src="./static/images/results/gt_rgb/JAX_214_002_RGB.jpg" alt="">
+          <p class="is-hidden-tablet">(a) RGB Ground Truth.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/gt/JAX_214_002_CLS.jpg" alt="">
+        <p class="is-hidden-tablet">(b) Our Annotations.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/semantic/JAX_214_002_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(c) Predicted Semantic.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/shadows/JAX_214_002_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(d) Predicted Lighting.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/semantic_shaded/JAX_214_002_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(e) Structural Semantic Visualization.</p>
+      </div>
+    </div>
+
+    <div class="columns is-centered is-mobile is-multiline mt-1">
+      <div class="column is-half-mobile has-text-centered">
+          <img src="./static/images/results/gt_rgb/JAX_260_007_RGB.jpg" alt="">
+          <p class="is-hidden-tablet">(a) RGB Ground Truth.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/gt/JAX_260_007_CLS.jpg" alt="">
+        <p class="is-hidden-tablet">(b) Our Annotations.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/semantic/JAX_260_007_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(c) Predicted Semantic.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/shadows/JAX_260_007_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(d) Predicted Lighting.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered">
+        <img src="./static/images/results/semantic_shaded/JAX_260_007_RGB_-1.png" alt="">
+        <p class="is-hidden-tablet">(e) Structural Semantic Visualization.</p>
+      </div>
+    </div>
+
+    <div class="columns is-centered is-mobile is-multiline mt-0 is-hidden-mobile">
+      <div class="column is-half-mobile has-text-centered pt-0">
+          <p>(a) RGB Ground Truth.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered pt-0">
+        <p>(b) Our Annotations.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered pt-0">
+        <p>(c) Predicted Semantic.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered pt-0">
+        <p>(d) Predicted Lighting.</p>
+      </div>
+
+      <div class="column is-half-mobile has-text-centered pt-0">
+        <p>(e) Structural Semantic Visualization.</p>
+      </div>
+    </div>
+
+    </div>
+  </section> -->
+
+
+
+
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <!-- <a class="icon-link"
+         href="./static/videos/nerfies_paper.pdf">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/keunhong" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a> -->
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This website is made using the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template.
+            <br>
+            Favicon icon used from <a href="https://www.flaticon.com/free-icons/globe" title="Flaticon.com">Freepik - Flaticon</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
